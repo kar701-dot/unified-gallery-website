@@ -1,0 +1,18 @@
+# Canonical trailing-slash URLs for static pages
+/features /features/ 301
+/cloud-photo-gallery /cloud-photo-gallery/ 301
+/cloud-integrations /cloud-integrations/ 301
+/ai-photo-search /ai-photo-search/ 301
+/smart-albums /smart-albums/ 301
+/duplicate-photo-cleaner /duplicate-photo-cleaner/ 301
+/face-recognition /face-recognition/ 301
+/ocr-photo-search /ocr-photo-search/ 301
+/offline-photo-gallery /offline-photo-gallery/ 301
+/cloud-transfer-sync /cloud-transfer-sync/ 301
+/cloud-storage-insights /cloud-storage-insights/ 301
+/photo-organizer-android /photo-organizer-android/ 301
+/google-photos-alternative /google-photos-alternative/ 301
+/guides /guides/ 301
+/about /about/ 301
+/faq /faq/ 301
+/contact /contact/ 301
