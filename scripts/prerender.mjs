@@ -15,10 +15,6 @@ try {
 } catch {}
 const outDir = path.join(root, 'dist');
 const siteUrl = (process.env.SITE_URL || process.env.CF_PAGES_URL || 'https://unified-gallery-website.kartikurkude701.workers.dev').replace(/\/$/, '');
-const webAnalyticsToken = (process.env.CF_WEB_ANALYTICS_TOKEN || '').trim();
-const analyticsTag = webAnalyticsToken
-  ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: webAnalyticsToken }).replaceAll("'", '&#39;')}'></script>`
-  : '';
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
 try {
   const { render } = await server.ssrLoadModule('/src/entry-server.jsx');
@@ -26,8 +22,7 @@ try {
   const renderPage = async (page) => {
     const html = template
       .replace('<!--SEO_HEAD-->', getHead(page, siteUrl))
-      .replace('<!--APP_HTML-->', render(page.path))
-      .replace('<!--WEB_ANALYTICS-->', analyticsTag);
+      .replace('<!--APP_HTML-->', render(page.path));
     const target = page.path === '/' ? path.join(outDir, 'index.html') : path.join(outDir, page.path, 'index.html');
     await mkdir(path.dirname(target), { recursive: true });
     await writeFile(target, html, 'utf8');
@@ -36,8 +31,7 @@ try {
   const notFound = { path:'/404/', title:'Page not found | Unified Gallery', description:'The requested Unified Gallery page could not be found.' };
   const notFoundHtml = template
     .replace('<!--SEO_HEAD-->', getHead(null, siteUrl))
-    .replace('<!--APP_HTML-->', render('/404/'))
-    .replace('<!--WEB_ANALYTICS-->', analyticsTag);
+    .replace('<!--APP_HTML-->', render('/404/'));
   await writeFile(path.join(outDir, '404.html'), notFoundHtml, 'utf8');
 
   const xmlEscape = (s) => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&apos;');
